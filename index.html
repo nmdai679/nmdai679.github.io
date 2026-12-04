@@ -1,648 +1,835 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio của Nguyễn Minh Đại - Creative Frontend Developer & IT Student. Chuyên gia về Web, AI và EdTech.">
-    <title>Nguyễn Minh Đại | Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyen Minh Dai | Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Nguyen Minh Dai — Final-year Information Technology & Informatics Education student at HCMUE (GPA 3.43/4.0), open to QA/Manual Tester, Business Analyst, Application Support, and EdTech internships."
+  />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111a2e;
+      --card: rgba(17, 26, 46, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-text: #6ee7b7;
+      --radius: 16px;
+      --max-w: 1080px;
+    }
 
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                        },
-                        dark: '#050505',
-                        glass: 'rgba(255, 255, 255, 0.03)',
-                        'glass-border': 'rgba(255, 255, 255, 0.1)',
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 3s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    html {
+      scroll-behavior: smooth;
+    }
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- AOS (Animate On Scroll) -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <style>
-        body {
-            background-color: #050505;
-            color: #e2e8f0;
-            overflow-x: hidden;
-        }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.12), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-        .glass-card:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
-        }
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-        .nav-scrolled {
-            background: rgba(5, 5, 5, 0.8) !important;
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            height: 4.5rem !important;
-        }
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
 
-        .text-gradient {
-            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
 
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-        }
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
 
-        @media (max-width: 1024px) {
-            .bento-grid { grid-template-columns: repeat(2, 1fr); }
-        }
+    .brand span {
+      color: var(--accent);
+    }
 
-        @media (max-width: 640px) {
-            .bento-grid { grid-template-columns: 1fr; }
-        }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { 
-            background: #1e293b; 
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
 
-        .typed-cursor {
-            color: #38bdf8;
-            font-size: 1.2em;
-        }
+    .nav-links a:hover {
+      color: #ffffff;
+    }
 
-        .blob {
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(129, 140, 248, 0.15) 100%);
-            filter: blur(80px);
-            border-radius: 50%;
-            z-index: -1;
-        }
-    </style>
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--success-text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      color: #cbd5e1;
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: var(--border-strong);
+      color: #e0f2fe;
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.65);
+      color: #e2e8f0;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .stat-chip {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    .stat-chip strong {
+      color: #ffffff;
+    }
+
+    .avatar-card {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      border-radius: 28px;
+      padding: 8px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(129, 140, 248, 0.25));
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.6);
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+      background: #1e293b;
+      filter: contrast(1.03) brightness(0.95);
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .section-link {
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 0.93rem;
+      color: #cbd5e1;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    /* Skills */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    /* Projects */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      background: #0f172a;
+    }
+
+    .project-thumb-placeholder {
+      width: 100%;
+      height: 175px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .project-thumb-placeholder span {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .project-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .project-actions {
+      margin-top: auto;
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    /* Certificates */
+    .cert-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .avatar-card {
+        order: -1;
+        justify-content: flex-start;
+      }
+      .avatar-frame {
+        width: 180px;
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 0.86rem;
+      }
+      .grid-2,
+      .grid-3,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 40px 0 28px;
+      }
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-primary-500 selection:text-white">
-
-    <!-- Blobs Background -->
-    <div class="blob top-[-100px] left-[-100px] animate-pulse-slow"></div>
-    <div class="blob bottom-[-100px] right-[-100px] animate-pulse-slow" style="animation-delay: 2s;"></div>
-
-    <!-- Header -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-[100] h-24 flex items-center transition-all duration-500">
-        <div class="container mx-auto px-6 flex justify-between items-center">
-            <a href="#" class="text-3xl font-extrabold tracking-tighter text-white group">
-                MD<span class="text-primary-400 group-hover:animate-ping">.</span>
-            </a>
-
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center space-x-10">
-                <a href="#about" class="text-sm font-semibold text-slate-400 hover:text-primary-400 transition-colors">Giới thiệu</a>
-                <a href="#skills" class="text-sm font-semibold text-slate-400 hover:text-primary-400 transition-colors">Kỹ năng</a>
-                <a href="#projects" class="text-sm font-semibold text-slate-400 hover:text-primary-400 transition-colors">Dự án</a>
-                <a href="#certificates" class="text-sm font-semibold text-slate-400 hover:text-primary-400 transition-colors">Chứng chỉ</a>
-                <a href="#contact" class="px-5 py-2.5 bg-primary-500 text-white text-sm font-bold rounded-full hover:bg-primary-600 transition-all shadow-lg shadow-primary-500/20">Liên hệ</a>
-            </nav>
-
-            <!-- Mobile Toggle -->
-            <button class="md:hidden text-white text-2xl" id="menu-btn">
-                <i class="fa-solid fa-bars-staggered"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="fixed inset-0 z-[99] bg-dark/95 backdrop-blur-xl hidden flex-col items-center justify-center space-y-8 transition-all duration-500">
-        <button class="absolute top-8 right-8 text-white text-3xl" id="close-btn">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <a href="#about" class="text-2xl font-bold text-white mobile-link">Giới thiệu</a>
-        <a href="#skills" class="text-2xl font-bold text-white mobile-link">Kỹ năng</a>
-        <a href="#projects" class="text-2xl font-bold text-white mobile-link">Dự án</a>
-        <a href="#certificates" class="text-2xl font-bold text-white mobile-link">Chứng chỉ</a>
-        <a href="#contact" class="px-8 py-3 bg-primary-500 text-white font-bold rounded-full mobile-link">Liên hệ</a>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">MD<span>.</span></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="min-h-screen pt-32 pb-20 flex items-center relative overflow-hidden">
-            <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div data-aos="fade-right" data-aos-duration="1000">
-                    <span class="inline-block px-4 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-xs font-bold uppercase tracking-widest mb-6">
-                        Sinh viên năm 3 | Lập trình viên Web/Desktop | Đam mê EdTech & AI
-                    </span>
-                    <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
-                        Nguyễn Minh Đại
-                    </h1>
-                    <h2 class="text-2xl md:text-3xl font-medium text-slate-400 mb-8 h-12">
-                        I am a <span id="typed" class="text-primary-400 font-bold"></span>
-                    </h2>
-                    <p class="text-lg text-slate-400 leading-relaxed max-w-xl mb-10">
-                        Sinh viên năm 3 song ngành <span class="text-white font-semibold">Công nghệ Thông tin & Sư phạm Tin học</span>. 
-                        Đam mê kiến tạo các giải pháp EdTech hiện đại và tích hợp trí tuệ nhân tạo (AI).
-                    </p>
-                    <div class="flex flex-wrap gap-4">
-                        <a href="#projects" class="px-8 py-4 bg-primary-500 text-white font-bold rounded-xl hover:bg-primary-600 transition-all shadow-xl shadow-primary-500/20 flex items-center">
-                            Xem dự án của tôi <i class="fa-solid fa-arrow-right ml-3"></i>
-                        </a>
-                        <a href="https://drive.google.com/file/d/1IJ6UYodaSqZxHZtWGgjA8dlYkCUDi2ym/view?usp=sharing" target="_blank" class="px-8 py-4 bg-white/5 border border-white/10 text-white font-bold rounded-xl hover:bg-white/10 transition-all flex items-center backdrop-blur-sm">
-                            <i class="fa-solid fa-download mr-3"></i> Tải CV
-                        </a>
-                    </div>
-                </div>
-
-                <div class="relative flex justify-center" data-aos="zoom-in" data-aos-duration="1200">
-                    <div class="relative w-72 h-72 md:w-[450px] md:h-[450px]">
-                        <!-- Decorative Rings -->
-                        <div class="absolute inset-0 border-2 border-primary-500/30 rounded-full animate-[spin_10s_linear_infinite]"></div>
-                        <div class="absolute inset-4 border border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
-                        
-                        <!-- Avatar -->
-                        <div class="absolute inset-8 rounded-full overflow-hidden border-4 border-white/5 shadow-2xl">
-                            <img src="./avt.jpg" alt="Nguyễn Minh Đại" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
-                        </div>
-
-                        <!-- Floating Tech Icons -->
-                        <div class="absolute -top-4 -right-4 w-16 h-16 glass-card rounded-2xl flex items-center justify-center animate-float" style="animation-delay: 0s;">
-                            <i class="fa-brands fa-react text-primary-400 text-3xl"></i>
-                        </div>
-                        <div class="absolute top-1/2 -left-8 w-14 h-14 glass-card rounded-2xl flex items-center justify-center animate-float" style="animation-delay: 1s;">
-                            <i class="fa-brands fa-python text-yellow-500 text-2xl"></i>
-                        </div>
-                        <div class="absolute -bottom-4 right-1/4 w-12 h-12 glass-card rounded-2xl flex items-center justify-center animate-float" style="animation-delay: 2s;">
-                            <i class="fa-solid fa-brain text-purple-400 text-xl"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="py-24 bg-dark relative">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto glass-card p-10 md:p-16 rounded-[40px] border border-white/5 relative overflow-hidden" data-aos="fade-up">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary-500/10 blur-3xl rounded-full"></div>
-                    
-                    <div class="flex flex-col md:flex-row gap-12 items-center">
-                        <div class="w-full md:w-1/3">
-                            <h3 class="text-3xl font-extrabold text-white mb-6">Sứ mệnh <br><span class="text-gradient">Duality</span></h3>
-                            <div class="space-y-4">
-                                <div class="flex items-center space-x-3 text-slate-400">
-                                    <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary-400">
-                                        <i class="fa-solid fa-code"></i>
-                                    </div>
-                                    <span class="font-medium">Software Engineer</span>
-                                </div>
-                                <div class="flex items-center space-x-3 text-slate-400">
-                                    <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary-400">
-                                        <i class="fa-solid fa-chalkboard-user"></i>
-                                    </div>
-                                    <span class="font-medium">Informatics Pedagogy</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="w-full md:w-2/3">
-                            <p class="text-xl text-slate-300 leading-relaxed mb-6">
-                                "Sự kết hợp giữa tư duy kỹ thuật logic của một <span class="text-white font-bold">Lập trình viên</span> và phương pháp truyền đạt sư phạm giúp tôi không chỉ xây dựng được những hệ thống mạnh mẽ mà còn có khả năng thiết kế các trải nghiệm người dùng <span class="text-white font-bold">dễ tiếp cận, trực quan và hiệu quả</span>."
-                            </p>
-                            <p class="text-slate-400 leading-relaxed">
-                                Tôi tập trung vào việc áp dụng AI để giải quyết các bài toán giáo dục, giúp thu hẹp khoảng cách giữa công nghệ và người học. Mỗi dòng code tôi viết đều mang theo tâm huyết về một tương lai số hóa toàn diện.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills & Bento Grid -->
-        <section id="skills" class="py-24 bg-dark">
-            <div class="container mx-auto px-6">
-                <div class="flex flex-col items-center mb-16 text-center">
-                    <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4">Hệ sinh thái kỹ năng</h2>
-                    <p class="text-slate-400 max-w-2xl text-lg">Phối hợp đa dạng các công nghệ để tạo ra những sản phẩm hoàn thiện nhất.</p>
-                </div>
-
-                <div class="bento-grid">
-                    <!-- Languages -->
-                    <div class="md:col-span-2 glass-card p-8 rounded-3xl group" data-aos="fade-up" data-tilt>
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-2xl transition-transform group-hover:rotate-12">
-                                <i class="fa-solid fa-terminal"></i>
-                            </div>
-                            <span class="text-xs font-bold text-slate-500 uppercase tracking-tighter">Languages</span>
-                        </div>
-                        <h4 class="text-xl font-bold text-white mb-4">Languages</h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-blue-400/50 transition-colors">C#</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-blue-400/50 transition-colors">C++</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-blue-400/50 transition-colors">Python</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-blue-400/50 transition-colors">PHP</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-blue-400/50 transition-colors">TypeScript</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-blue-400/50 transition-colors">JavaScript</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-blue-400/50 transition-colors">SQL</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-blue-400/50 transition-colors">HTML/CSS</span>
-                        </div>
-                    </div>
-
-                    <!-- AI & Data -->
-                    <div class="md:col-span-2 glass-card p-8 rounded-3xl group" data-aos="fade-up" data-aos-delay="100" data-tilt>
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-2xl transition-transform group-hover:scale-110">
-                                <i class="fa-solid fa-microchip"></i>
-                            </div>
-                            <span class="text-xs font-bold text-slate-500 uppercase tracking-tighter">AI & Data</span>
-                        </div>
-                        <h4 class="text-xl font-bold text-white mb-4">AI & Data</h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm text-purple-300 border border-purple-500/20 hover:border-purple-400/50 transition-colors">Machine Learning</span>
-                            <span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm text-purple-300 border border-purple-500/20 hover:border-purple-400/50 transition-colors">Generative AI</span>
-                            <span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm text-purple-300 border border-purple-500/20 hover:border-purple-400/50 transition-colors">NLP</span>
-                            <span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm text-purple-300 border border-purple-500/20 hover:border-purple-400/50 transition-colors">Fuzzy Logic</span>
-                            <span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm text-purple-300 border border-purple-500/20 hover:border-purple-400/50 transition-colors">LangChain</span>
-                            <span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm text-purple-300 border border-purple-500/20 hover:border-purple-400/50 transition-colors">Hugging Face</span>
-                        </div>
-                    </div>
-
-                    <!-- Frameworks & Platforms -->
-                    <div class="md:col-span-2 lg:col-span-2 glass-card p-8 rounded-3xl group" data-aos="fade-up" data-aos-delay="200" data-tilt>
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 text-2xl group-hover:animate-spin">
-                                <i class="fa-brands fa-react"></i>
-                            </div>
-                            <span class="text-xs font-bold text-slate-500 uppercase tracking-tighter">Frameworks</span>
-                        </div>
-                        <h4 class="text-xl font-bold text-white mb-4">Frameworks & Platforms</h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-orange-400/50 transition-colors">React</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-orange-400/50 transition-colors">Flask (Python)</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-orange-400/50 transition-colors">Vite</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-orange-400/50 transition-colors">.NET WinForms</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-orange-400/50 transition-colors">Streamlit</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-orange-400/50 transition-colors">CodeIgniter</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-orange-400/50 transition-colors">Mendix</span>
-                        </div>
-                    </div>
-
-                    <!-- Tools & DevOps -->
-                    <div class="md:col-span-2 lg:col-span-2 glass-card p-8 rounded-3xl group" data-aos="fade-up" data-aos-delay="300" data-tilt>
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 text-2xl group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-screwdriver-wrench"></i>
-                            </div>
-                            <span class="text-xs font-bold text-slate-500 uppercase tracking-tighter">Tools</span>
-                        </div>
-                        <h4 class="text-xl font-bold text-white mb-4">Tools & DevOps</h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-primary-400/50 transition-colors">Docker</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-primary-400/50 transition-colors">Git/GitHub</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-primary-400/50 transition-colors">Figma</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-primary-400/50 transition-colors">Jira</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-primary-400/50 transition-colors">MySQL</span>
-                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-slate-300 border border-white/5 hover:border-primary-400/50 transition-colors">SQL Server</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="py-24 bg-dark">
-            <div class="container mx-auto px-6">
-                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-                    <div>
-                        <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-4">Dự án <span class="text-gradient">Tiêu biểu</span></h2>
-                        <p class="text-slate-400 max-w-xl">Những sản phẩm được đúc kết từ kỹ thuật chuyên sâu và tư duy sáng tạo.</p>
-                    </div>
-                    <a href="https://github.com/nmdai679" target="_blank" class="text-primary-400 font-bold flex items-center hover:translate-x-2 transition-transform">
-                        Xem tất cả trên GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Project 1: Karaoke NNice -->
-                    <div class="glass-card group rounded-[32px] overflow-hidden flex flex-col" data-aos="fade-up" data-tilt>
-                        <div class="relative h-64 overflow-hidden">
-                            <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent z-10"></div>
-                            <img src="./karaoke.jpg" alt="Karaoke NNice" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute top-6 left-6 z-20 flex gap-2">
-                                <span class="px-3 py-1 bg-blue-500 text-white text-xs font-bold rounded-full">React</span>
-                                <span class="px-3 py-1 bg-sky-400 text-white text-xs font-bold rounded-full">TypeScript</span>
-                            </div>
-                        </div>
-                        <div class="p-8 flex flex-col flex-1 z-20">
-                            <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-primary-400 transition-colors">Hệ thống Karaoke NNice</h3>
-                            <ul class="text-slate-400 space-y-2 mb-8 text-sm flex-1">
-                                <li><i class="fa-solid fa-check text-primary-400 mr-2"></i> Quản lý đặt phòng, dịch vụ thời gian thực với React.</li>
-                                <li><i class="fa-solid fa-check text-primary-400 mr-2"></i> Hệ thống phân quyền chặt chẽ Admin/Staff.</li>
-                                <li><i class="fa-solid fa-check text-primary-400 mr-2"></i> Báo cáo thống kê doanh thu trực quan dạng Dashboard.</li>
-                            </ul>
-                            <div class="flex gap-4">
-                                <a href="https://github.com/nmdai679/FE_PTTKHDT_KaraokeNNice" class="flex-1 py-3 text-center bg-white/5 border border-white/10 text-white font-bold rounded-xl hover:bg-white/10 transition-all">Code</a>
-                                <a href="#" class="flex-1 py-3 text-center bg-primary-500 text-white font-bold rounded-xl hover:bg-primary-600 transition-all shadow-lg shadow-primary-500/20">Live Demo</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: Trà sữa POS -->
-                    <div class="glass-card group rounded-[32px] overflow-hidden flex flex-col" data-aos="fade-up" data-aos-delay="100" data-tilt>
-                        <div class="relative h-64 overflow-hidden">
-                            <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent z-10"></div>
-                            <img src="./milktea.png" alt="Trà sữa POS" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute top-6 left-6 z-20 flex gap-2">
-                                <span class="px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-full">C# / .NET</span>
-                                <span class="px-3 py-1 bg-yellow-500 text-white text-xs font-bold rounded-full">MySQL</span>
-                            </div>
-                        </div>
-                        <div class="p-8 flex flex-col flex-1 z-20">
-                            <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-primary-400 transition-colors">Milk Tea POS Management</h3>
-                            <ul class="text-slate-400 space-y-2 mb-8 text-sm flex-1">
-                                <li><i class="fa-solid fa-check text-primary-400 mr-2"></i> Kiến trúc 3 lớp (3-tier) đảm bảo tính mở rộng.</li>
-                                <li><i class="fa-solid fa-check text-primary-400 mr-2"></i> Quản lý Menu, Topping và thanh toán linh hoạt.</li>
-                                <li><i class="fa-solid fa-check text-primary-400 mr-2"></i> Tối ưu hóa tốc độ truy vấn cơ sở dữ liệu MySQL.</li>
-                            </ul>
-                            <div class="flex gap-4">
-                                <a href="https://github.com/nmdai679/QLBTS" class="flex-1 py-3 text-center bg-white/5 border border-white/10 text-white font-bold rounded-xl hover:bg-white/10 transition-all">Code</a>
-                                <a href="#" class="flex-1 py-3 text-center bg-primary-500 text-white font-bold rounded-xl hover:bg-primary-600 transition-all shadow-lg shadow-primary-500/20">Live Demo</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: HCMUE BookSwap -->
-                    <div class="glass-card group rounded-[32px] overflow-hidden flex flex-col md:col-span-2 lg:col-span-1" data-aos="fade-up" data-aos-delay="200" data-tilt>
-                        <div class="relative h-64 overflow-hidden">
-                            <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent z-10"></div>
-                            <img src="./bookswap.png" alt="HCMUE BookSwap" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute top-6 left-6 z-20 flex gap-2">
-                                <span class="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">PHP / CodeIgniter</span>
-                                <span class="px-3 py-1 bg-purple-500 text-white text-xs font-bold rounded-full">Gemini AI</span>
-                            </div>
-                        </div>
-                        <div class="p-8 flex flex-col flex-1 z-20">
-                            <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-primary-400 transition-colors">HCMUE BookSwap</h3>
-                            <ul class="text-slate-400 space-y-2 mb-8 text-sm flex-1">
-                                <li><i class="fa-solid fa-check text-primary-400 mr-2"></i> Tích hợp AI kiểm duyệt tin bài & chatbot tư vấn thông minh (Gemini 3.5).</li>
-                                <li><i class="fa-solid fa-check text-primary-400 mr-2"></i> Quy trình giao nhận an toàn kép (QR & OTP) thời gian thực qua Pusher.</li>
-                                <li><i class="fa-solid fa-check text-primary-400 mr-2"></i> Tự động so khớp thông minh gửi HTML Email thông báo Wishlist.</li>
-                            </ul>
-                            <div class="flex gap-4">
-                                <a href="https://github.com/nmdai679/PHP_CodeIgniter_TradingDocument" class="flex-1 py-3 text-center bg-white/5 border border-white/10 text-white font-bold rounded-xl hover:bg-white/10 transition-all">Code</a>
-                                <a href="https://pass-sach.42web.io" class="flex-1 py-3 text-center bg-primary-500 text-white font-bold rounded-xl hover:bg-primary-600 transition-all shadow-lg shadow-primary-500/20">Live Demo</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certificates Section -->
-        <section id="certificates" class="py-24 bg-dark">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl font-extrabold text-white mb-4">Chứng chỉ & Thành tựu</h2>
-                    <p class="text-slate-400">Minh chứng cho sự nỗ lực và quá trình học tập không ngừng nghỉ.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Cert 1: Kaggle Python -->
-                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border-l-4 border-l-yellow-500" data-aos="zoom-in" data-tilt>
-                        <div class="w-12 h-12 rounded-full bg-yellow-500/10 flex items-center justify-center text-yellow-500 text-xl flex-shrink-0">
-                            <i class="fa-brands fa-python"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">Kaggle Python</h4>
-                            <p class="text-slate-500 text-xs">Kaggle Academy</p>
-                        </div>
-                    </div>
-                    <!-- Cert 2: Kaggle ML -->
-                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border-l-4 border-l-blue-500" data-aos="zoom-in" data-aos-delay="100" data-tilt>
-                        <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500 text-xl flex-shrink-0">
-                            <i class="fa-solid fa-robot"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">Intro to Machine Learning</h4>
-                            <p class="text-slate-500 text-xs">Kaggle Academy</p>
-                        </div>
-                    </div>
-                    <!-- Cert 3: HackerRank React -->
-                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border-l-4 border-l-emerald-500" data-aos="zoom-in" data-aos-delay="200" data-tilt>
-                        <div class="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-xl flex-shrink-0">
-                            <i class="fa-brands fa-react"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">React (Basic) Certified</h4>
-                            <p class="text-slate-500 text-xs">HackerRank</p>
-                        </div>
-                    </div>
-                    <!-- Cert 4: Google GenAI -->
-                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border-l-4 border-l-red-500" data-aos="zoom-in" data-aos-delay="300" data-tilt>
-                        <div class="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 text-xl flex-shrink-0">
-                            <i class="fa-brands fa-google"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">Google Cloud GenAI</h4>
-                            <p class="text-slate-500 text-xs">Google Cloud</p>
-                        </div>
-                    </div>
-                    <!-- Cert 5: Mendix -->
-                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border-l-4 border-l-sky-500" data-aos="zoom-in" data-aos-delay="400" data-tilt>
-                        <div class="w-12 h-12 rounded-full bg-sky-500/10 flex items-center justify-center text-sky-500 text-xl flex-shrink-0">
-                            <i class="fa-solid fa-code-merge"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">Rapid Developer</h4>
-                            <p class="text-slate-500 text-xs">Mendix Academy</p>
-                        </div>
-                    </div>
-                    <!-- Cert 6: MOS -->
-                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border-l-4 border-l-orange-500" data-aos="zoom-in" data-aos-delay="500" data-tilt>
-                        <div class="w-12 h-12 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-500 text-xl flex-shrink-0">
-                            <i class="fa-brands fa-microsoft"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-white font-bold text-sm">MOS Certification</h4>
-                            <p class="text-slate-500 text-xs">Microsoft Office</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-24 bg-dark">
-            <div class="container mx-auto px-6">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                    <div data-aos="fade-right">
-                        <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-6">Hãy bắt đầu <br><span class="text-gradient">Câu chuyện mới</span></h2>
-                        <p class="text-slate-400 text-lg mb-12">Đang tìm kiếm cơ hội hợp tác hoặc đơn giản là muốn trao đổi về công nghệ? Đừng ngần ngại liên hệ với tôi.</p>
-                        
-                        <div class="space-y-6">
-                            <div class="flex items-center space-x-6 group">
-                                <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-primary-400 text-2xl group-hover:bg-primary-500 group-hover:text-white transition-all">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </div>
-                                <div>
-                                    <p class="text-slate-500 text-sm uppercase font-bold tracking-widest">Email</p>
-                                    <p class="text-white font-bold">minhdainguyen.2005@gmail.com</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-6 group">
-                                <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-primary-400 text-2xl group-hover:bg-primary-500 group-hover:text-white transition-all">
-                                    <i class="fa-solid fa-phone"></i>
-                                </div>
-                                <div>
-                                    <p class="text-slate-500 text-sm uppercase font-bold tracking-widest">Phone</p>
-                                    <p class="text-white font-bold">0865 194 548</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div data-aos="fade-left">
-                        <form class="glass-card p-10 rounded-[32px] space-y-6">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div>
-                                    <label class="block text-slate-400 text-sm font-bold mb-2">Họ tên</label>
-                                    <input type="text" placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-400 transition-colors">
-                                </div>
-                                <div>
-                                    <label class="block text-slate-400 text-sm font-bold mb-2">Email</label>
-                                    <input type="email" placeholder="john@example.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-400 transition-colors">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-slate-400 text-sm font-bold mb-2">Lời nhắn</label>
-                                <textarea rows="4" placeholder="Xin chào Đại, tôi muốn..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-400 transition-colors"></textarea>
-                            </div>
-                            <button class="w-full py-4 bg-primary-500 text-white font-bold rounded-xl hover:bg-primary-600 transition-all shadow-xl shadow-primary-500/20">
-                                Gửi tin nhắn <i class="fa-solid fa-paper-plane ml-2"></i>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-12 bg-dark border-t border-white/5">
-        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="flex items-center space-x-3">
-                <span class="text-2xl font-extrabold text-white">MD<span class="text-primary-400">.</span></span>
-                <span class="text-slate-500">|</span>
-                <p class="text-slate-500 text-sm">&copy; 2026 Developed by Nguyen Minh Dai</p>
-            </div>
-            
-            <div class="flex space-x-6">
-                <a href="https://github.com/nmdai679" target="_blank" class="text-slate-500 hover:text-white text-2xl transition-colors"><i class="fa-brands fa-github"></i></a>
-                <a href="https://linkedin.com/in/nmdai679" target="_blank" class="text-slate-500 hover:text-white text-2xl transition-colors"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://nmdai679.github.io" target="_blank" class="text-slate-500 hover:text-white text-2xl transition-colors"><i class="fa-solid fa-globe"></i></a>
-            </div>
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Final-Year Student &bull; Open to Full-Time Internships (Starting Jan/Feb 2027)
+          </div>
+          <h1>Nguyen Minh Dai</h1>
+          <p class="hero-subtitle">
+            Information Technology &amp; Informatics Education Student &bull; QA, Systems Analysis &amp; EdTech
+          </p>
+          <p class="hero-desc">
+            Final-year double-major student at Ho Chi Minh City University of Education (HCMUE), completing the Information Technology degree in Spring 2027. Interested in Manual QA Testing, Business Analysis, Application Support, and EdTech products.
+          </p>
+          <div class="cta-group">
+            <a
+              href="./CV_NguyenMinhDai_QA_Tester_Intern.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Download CV (QA / Tester)
+            </a>
+            <a
+              href="./CV_NguyenMinhDai_BA_AppSupport_EdTech_Intern.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              Download CV (BA / Support / EdTech)
+            </a>
+            <a href="#projects" class="btn btn-ghost">View Projects</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip"><strong>University:</strong> HCMUE (2023–2027)</div>
+            <div class="stat-chip"><strong>IT GPA:</strong> 3.43 / 4.0 (Good)</div>
+            <div class="stat-chip"><strong>Location:</strong> Ho Chi Minh City</div>
+          </div>
         </div>
-    </footer>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
-    
-    <script>
-        // AOS Initialization
-        AOS.init({
-            once: true,
-            mirror: false
-        });
+        <div class="avatar-card">
+          <div class="avatar-frame">
+            <img src="./avt.jpg" alt="Portrait of Nguyen Minh Dai" />
+          </div>
+        </div>
+      </div>
+    </section>
 
-        // Typed.js Initialization
-        new Typed('#typed', {
-            strings: ['IT Student', 'Informatics Pedagogy', 'AI & Software Enthusiast'],
-            typeSpeed: 50,
-            backSpeed: 30,
-            loop: true,
-            cursorChar: '|'
-        });
+    <!-- About & Education -->
+    <section id="about">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">About &amp; Education</h2>
+          <p class="section-sub">Combining technical software foundations with structured pedagogy and communication.</p>
+        </div>
+      </div>
 
-        // Navbar Scroll Effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('nav-scrolled');
-            } else {
-                navbar.classList.remove('nav-scrolled');
-            }
-        });
+      <div class="grid-2">
+        <div class="card">
+          <h3>Academic Background</h3>
+          <p><strong>Ho Chi Minh City University of Education (HCMUE)</strong> &bull; Sep 2023 – Expected May 2027</p>
+          <ul>
+            <li><strong>Double Major:</strong> B.S. in Information Technology (GPA 3.43/4.0) &amp; B.Ed. in Informatics Education (GPA 3.28/4.0).</li>
+            <li><strong>Spring 2027 Schedule:</strong> Focusing exclusively on completing the IT major graduation requirements — available for <strong>full-time internship</strong>.</li>
+            <li><strong>Core Coursework:</strong> Software Testing Fundamentals, Software Engineering, Information Systems Analysis &amp; Design, OOAD, Database Management, e-Learning.</li>
+          </ul>
+        </div>
 
-        // Mobile Menu Logic
-        const menuBtn = document.getElementById('menu-btn');
-        const closeBtn = document.getElementById('close-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+        <div class="card">
+          <h3>Internship Focus</h3>
+          <p>Seeking a structured team environment where I can contribute reliably from day one while sharpening core engineering and product skills:</p>
+          <ul>
+            <li><strong>QA / Manual Tester Intern:</strong> Functional &amp; UI testing, test case design, reproducible bug reporting, SQL data verification, and basic API checks with Postman.</li>
+            <li><strong>BA / Application Support / EdTech Intern:</strong> Requirement modeling, user documentation, workflow verification, user training, and digital learning solutions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.remove('hidden');
-            mobileMenu.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        });
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Core Skills</h2>
+          <p class="section-sub">Focused on practical skills verified in coursework and team projects.</p>
+        </div>
+      </div>
 
-        const hideMenu = () => {
-            mobileMenu.classList.add('hidden');
-            mobileMenu.classList.remove('flex');
-            document.body.style.overflow = 'auto';
-        };
+      <div class="grid-3">
+        <div class="card">
+          <h3>QA &amp; Systems Analysis</h3>
+          <div class="tag-list">
+            <span class="tag">Manual Testing</span>
+            <span class="tag">Test Case Design</span>
+            <span class="tag">Bug Reporting</span>
+            <span class="tag">API Verification (Postman)</span>
+            <span class="tag">Workflow &amp; Use Cases</span>
+            <span class="tag">Technical Documentation</span>
+          </div>
+        </div>
 
-        closeBtn.addEventListener('click', hideMenu);
-        mobileLinks.forEach(link => link.addEventListener('click', hideMenu));
+        <div class="card">
+          <h3>Web &amp; Database Basics</h3>
+          <div class="tag-list">
+            <span class="tag">MySQL (Queries &amp; Joins)</span>
+            <span class="tag">HTTP / REST Concepts</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">JavaScript Basics</span>
+            <span class="tag">PHP (CodeIgniter 3)</span>
+            <span class="tag">Python Basics</span>
+          </div>
+        </div>
 
-        // Tilt Effect
-        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
-            max: 5,
-            speed: 400,
-            glare: true,
-            "max-glare": 0.2,
-        });
-    </script>
+        <div class="card">
+          <h3>Tools &amp; Collaboration</h3>
+          <div class="tag-list">
+            <span class="tag">Git &amp; GitHub (Issues, PRs)</span>
+            <span class="tag">Jira</span>
+            <span class="tag">Figma (Basic Wireframes)</span>
+            <span class="tag">Microsoft Office (MOS)</span>
+            <span class="tag">Presentation &amp; Training</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Selected Projects</h2>
+          <p class="section-sub">Real team projects, API coursework, and software testing practice.</p>
+        </div>
+        <a
+          href="https://github.com/nmdai679"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="section-link"
+        >
+          View all on GitHub &rarr;
+        </a>
+      </div>
+
+      <div class="grid-3">
+        <article class="card project-card">
+          <img src="./bookswap.png" alt="HCMUE BookSwap web platform" class="project-thumb" />
+          <div class="project-body">
+            <div class="project-meta">Team of 3 &bull; PHP (CodeIgniter 3) &bull; MySQL</div>
+            <h3>HCMUE BookSwap</h3>
+            <p>
+              Second-hand textbook exchange platform for HCMUE students with email OTP verification, wishlist alerts, Pusher chat, and Gemini API moderation. Contributed to OTP/auth, wishlist UI, admin moderation, dispute handling, and manual flow checks.
+            </p>
+            <div class="project-actions">
+              <a
+                href="https://github.com/nmdai679/PHP_CodeIgniter_TradingDocument"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-secondary"
+              >
+                GitHub Code
+              </a>
+              <a
+                href="https://pass-sach.42web.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-ghost"
+              >
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-thumb-placeholder">
+            MCU Movie Database API
+            <span>CodeIgniter 3 &bull; MySQL &bull; REST JSON</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">Solo Project &bull; REST API &amp; Schema</div>
+            <h3>MCU Movie Database</h3>
+            <p>
+              Web catalog backed by a relational MySQL schema (<code>movies</code>, <code>phases</code>) and REST endpoints (<code>/api/movies</code>, <code>/api/movies/{slug}</code>). Focused on structured JSON responses, CORS handling, and clear API documentation.
+            </p>
+            <div class="project-actions">
+              <a
+                href="https://github.com/nmdai679/MCU_DataBase_Web"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-secondary"
+              >
+                GitHub Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <img src="./karaoke.jpg" alt="Software testing and systems analysis coursework" class="project-thumb" />
+          <div class="project-body">
+            <div class="project-meta">Coursework &bull; Testing &amp; OOAD</div>
+            <h3>Testing &amp; Systems Coursework</h3>
+            <p>
+              Black-box manual testing and GitHub issue reporting for an academic registration app (COMP1307), alongside team OOAD/SE coursework modeling reservation, POS ordering, and Admin/Staff role workflows.
+            </p>
+            <div class="project-actions">
+              <a
+                href="https://github.com/nmdai679"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-secondary"
+              >
+                GitHub Activity
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Certificates</h2>
+          <p class="section-sub">Verified learning milestones alongside university coursework.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Mendix Rapid Developer</h3>
+          <p>Low-code application modeling and rapid workflow prototyping fundamentals.</p>
+          <div class="cert-meta">Mendix Academy &bull; Apr 2026</div>
+        </div>
+        <div class="card">
+          <h3>Google Cloud GenAI Path</h3>
+          <p>Foundational concepts in Generative AI workflows and cloud AI services.</p>
+          <div class="cert-meta">Google Cloud Skills Boost &bull; Mar 2026</div>
+        </div>
+        <div class="card">
+          <h3>MOS Certification</h3>
+          <p>Structured proficiency in Microsoft Office tools for documentation and reporting.</p>
+          <div class="cert-meta">Microsoft Office Specialist</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-sub">Available for Full-time Internships in Ho Chi Minh City starting Jan/Feb 2027.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <a href="mailto:minhdainguyen.2005@gmail.com" class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">minhdainguyen.2005@gmail.com</div>
+        </a>
+        <a href="tel:+84865194548" class="contact-item">
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">0865 194 548</div>
+        </a>
+        <a
+          href="https://linkedin.com/in/nmdai679"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-item"
+        >
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/nmdai679</div>
+        </a>
+        <a
+          href="https://github.com/nmdai679"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-item"
+        >
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">github.com/nmdai679</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Nguyen Minh Dai &bull; HCMUE</div>
+      <div class="footer-links">
+        <a href="https://github.com/nmdai679" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub</a>
+        <a href="https://linkedin.com/in/nmdai679" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn</a>
+        <a href="mailto:minhdainguyen.2005@gmail.com" aria-label="Send email">Email</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
